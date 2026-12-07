@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soumik Shome | Async LinkedIn Authority for Indian B2B Founders</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #090b10;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding-top: 12px;
+    }
+    .badge {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(26px, 6vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: #94a3b8;
+      max-width: 600px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #111520;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .card.featured {
+      border-color: #10b981;
+      background: linear-gradient(180deg, #111922 0%, #111520 100%);
+    }
+    .tier-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #34d399;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .card h2 {
+      font-size: 22px;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .price {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .price-sub {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-top: 14px;
+    }
+    .features li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .check {
+      color: #10b981;
+      font-weight: 700;
+    }
+    .btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s ease;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+    .btn-primary {
+      background: #10b981;
+      color: #052e16;
+    }
+    .btn-secondary {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .btn-whatsapp {
+      background: #25d366;
+      color: #052e16;
+    }
+    .upi-box {
+      background: #111520;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .upi-box h3 {
+      font-size: 18px;
+      color: #ffffff;
+    }
+    .upi-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #090b10;
+      border: 1px solid #334155;
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+    .upi-id {
+      font-family: monospace;
+      font-size: 16px;
+      color: #34d399;
+      font-weight: 700;
+    }
+    .copy-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: #111520;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .step-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #34d399;
+      text-transform: uppercase;
+    }
+    .step-card h4 {
+      font-size: 15px;
+      color: #ffffff;
+    }
+    .step-card p {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .policy {
+      background: rgba(30, 41, 59, 0.45);
+      border-left: 3px solid #10b981;
+      border-radius: 8px;
+      padding: 18px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .policy strong {
+      color: #ffffff;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      padding-top: 10px;
+      border-top: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Principal System Design Architect • 100% Async</div>
+      <h1>Executive LinkedIn Authority for Indian B2B Founders</h1>
+      <p class="subtitle">
+        Zero Zoom calls. Zero generic AI fluff. Send a 2-minute WhatsApp voice note or 3 bullet points—get ready-to-post executive posts and custom PDF carousels built for inbound B2B leads.
+      </p>
+    </header>
+
+    <section class="grid">
+      <div class="card featured">
+        <div>
+          <div class="tier-tag">Start Here • 48-Hour Delivery</div>
+          <h2>Paid Proof Pack</h2>
+          <div class="price-row">
+            <span class="price">₹2,999</span>
+            <span class="price-sub">one-time price</span>
+          </div>
+          <ul class="features">
+            <li><span class="check">✓</span><span>3 Executive LinkedIn Authority Posts</span></li>
+            <li><span class="check">✓</span><span>1 Custom 6-Slide Executive PDF Carousel</span></li>
+            <li><span class="check">✓</span><span>Delivered in 48 hours via WhatsApp / Docs</span></li>
+            <li><span class="check">✓</span><span>100% adjustable against Monthly Retainer</span></li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="upi://pay?pa=soumik0933@ptyes&pn=Soumik%20Shome&am=2999&cu=INR&tn=LinkedIn%20Proof%20Pack">
+          Pay ₹2,999 via UPI
+        </a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tier-tag">Recurring Authority Engine</div>
+          <h2>Monthly Retainer</h2>
+          <div class="price-row">
+            <span class="price">₹15,000</span>
+            <span class="price-sub">/ month</span>
+          </div>
+          <ul class="features">
+            <li><span class="check">✓</span><span>12 Executive LinkedIn Posts every month</span></li>
+            <li><span class="check">✓</span><span>4 Custom 6-Slide PDF Carousels every month</span></li>
+            <li><span class="check">✓</span><span>Weekly async input via WhatsApp (zero calls)</span></li>
+            <li><span class="check">✓</span><span>Consistent B2B inbound pipeline positioning</span></li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="upi://pay?pa=soumik0933@ptyes&pn=Soumik%20Shome&am=15000&cu=INR&tn=LinkedIn%20Monthly%20Retainer">
+          Pay ₹15,000 via UPI
+        </a>
+      </div>
+    </section>
+
+    <section class="upi-box">
+      <h3>Direct UPI & Instant Onboarding</h3>
+      <p style="font-size: 14px; color: #94a3b8;">
+        Desktop user? Pay directly to the UPI ID below, then tap the WhatsApp button to send your payment screenshot and 5 quick answers.
+      </p>
+      <div class="upi-row">
+        <span class="upi-id" id="upiText">soumik0933@ptyes</span>
+        <button class="copy-btn" onclick="copyUPI()">Copy UPI ID</button>
+      </div>
+      <a
+        class="btn btn-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://wa.me/918250560933?text=Hi%20Soumik%2C%20I%20have%20completed%20the%20UPI%20payment%20for%20the%20LinkedIn%20Authority%20Pack.%20Sharing%20the%20screenshot%20below.%0A%0A5%20Quick%20Details%3A%0A1.%20Target%20Buyer%3A%20%0A2.%203%20Core%20Topics%3A%20%0A3.%20Preferred%20Tone%20(Sharp%2FData%2FStory)%3A%20%0A4.%20Reference%20Style%20(Optional)%3A%20%0A5.%20Words%2FAngles%20to%20Avoid%3A%20"
+      >
+        Send Payment Screenshot on WhatsApp →
+      </a>
+    </section>
+
+    <section class="steps">
+      <div class="step-card">
+        <span class="step-num">Step 01</span>
+        <h4>Complete UPI Payment</h4>
+        <p>Select the ₹2,999 Proof Pack or ₹15,000 Monthly Retainer and complete instant UPI checkout.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Step 02</span>
+        <h4>2-Min Async Intake</h4>
+        <p>Tap the WhatsApp button to share your screenshot and 5 quick answers. Zero meetings required.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Step 03</span>
+        <h4>48-Hour Delivery</h4>
+        <p>Receive publish-ready executive posts and custom PDF carousel files directly on WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="policy">
+      <p><strong>Fixed Scope & Revision Policy:</strong> Every order includes <strong>1 consolidated round of factual edits</strong> (submitted within 24 hours of delivery) to ensure fast turnaround and sharp positioning.</p>
+      <p><strong>Additional Revisions:</strong> Extra revision rounds can be activated anytime at a fixed price of ₹500 per round.</p>
+      <p><strong>100% Async Workflow:</strong> All onboarding, briefs, and deliveries run exclusively via WhatsApp and Google Docs—saving founders hours of calendar time every month.</p>
+    </section>
+
+    <footer>
+      © 2026 Soumik Shome • Principal System Design Architect • India
+    </footer>
+  </div>
+
+  <script>
+    function copyUPI() {
+      const upi = document.getElementById("upiText").innerText;
+      navigator.clipboard.writeText(upi).then(() => {
+        const btn = document.querySelector(".copy-btn");
+        btn.innerText = "Copied!";
+        setTimeout(() => { btn.innerText = "Copy UPI ID"; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
